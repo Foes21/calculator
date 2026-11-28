@@ -25,6 +25,8 @@ through both my own additions and additional lab work.
 
 - Feature branch and PR: Most recent Pr - Broken multiplication; 
 https://github.com/Foes20/calculator/pulls?q=is%3Apr - shown in InitialPulls.png
+  - Mid coursework: Most recent PR - Coursework: Steps 1-4;
+https://github.com/Foes21/calculator/pull/4 - shown in coursework-pull.png
 
 - Self-review: Before beginning with the new test cases, I checked the diff of the most recent 
 commits, which displayed all changes made to the current state of the
@@ -84,11 +86,27 @@ all tests to pass.
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: check.sh, stored in the main calculator repository, 
+executed by either ./check.sh from the repository or bash check.sh
+
+- Prerequisites and hook installation: Described in README.md
+
+- Blocked commit attempt: Upon attempting to commit a change to batch_calculator, 
+which replaced the 'add' string with 'addition', as two tests failed during the 
+pre-commit checks, the commit was not saved. A full log of the errors is detailed 
+in evidence/pre-commit-hook-before.txt, alongside the current state of the working
+tree. Base commit: cd8f431812d7514ac1ab9aa21d1cac046ae9fe97
+
+- Permitted commit after the fix: After resolving the error by changing the 
+'addition' string back to 'add', all tests were able to pass, thus allowing the 
+commit to be made (details shown in evidence/pre-commit-hook-after.txt).
+Hash afterward: 38025dc0a56e533822a6d8d0e6c97dc37c20d31e
+
+- Hook limitations and independent CI checks: As the hook must be manually 
+enabled when creating a new checkout, there is the possibility for a faulty commit
+to be made, with no pre-commit hook active, leading to errors being pushed to the
+branch. By using CI checks separately, which cannot be bypassed when pushing, it 
+ensures that the tests will be ran, and only stable code will be accepted.
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.

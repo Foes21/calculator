@@ -16,6 +16,14 @@ The program prints Result: followed by the answer.
 Test case: '6', '*', '7' should output '42.0'
 To terminate: Ctrl + C
 
+## Enabling pre-commit hook
+Installation Commands:
+  - cp hooks/pre-commit .git/hooks/pre-commit
+  - chmod +x .git/hooks/pre-commit
+  - chmod +x check.sh
+This will copy the hook to the appropriate folder, then grant executable permission
+to both the hook itself and the checking script
+
 ## Coursework declarations
 The following supplied files/directories have been used:
  - data/
