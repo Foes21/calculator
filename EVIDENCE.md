@@ -98,7 +98,13 @@ commit attempt has no new commit hash; identify its base commit and changes.
 - Native normal/mixed runs: [commands and saved output/diagnostic paths]
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
+
+- Mixed-run interpretation: When initially testing mixed.csv, 7 errors occcurred, 
+more than the expected 4 errors, due to the way that operations had been named, 
+since my test_batch_calculator.py used abbreviated terms, whilst the mixed file 
+did not. By allowing both short and full operation names to be used, the tests 
+were able to pass as intended, with 4 failures and successes.
+
 - Python version and Docker environment: [what you used]
 
 ## 5. Container checks in CI during development
