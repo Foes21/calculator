@@ -9,7 +9,7 @@ def number_checker(test_val):
         return False
 
 def operation_checker(op_check):
-    if op_check != "add" and op_check != "sub" and op_check != "mul" and op_check != "div" and op_check != "subtract" and op_check != "multiply" and op_check != "divide":
+    if op_check != "add"and op_check != "sub" and op_check != "mul" and op_check != "div" and op_check != "subtract" and op_check != "multiply" and op_check != "divide":
         return False
     else:
         return True
