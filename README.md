@@ -24,6 +24,16 @@ Installation Commands:
 This will copy the hook to the appropriate folder, then grant executable permission
 to both the hook itself and the checking script
 
+## Container commands
+To build container: podman build -t coursework:1.0.0 .
+Image tag: coursework:1.0.0
+To run: 
+podman run --rm -v "(output location):/output" coursework:1.0.0 python3 
+batch_runner.py (input file) /output/(output file)
+For example:
+podman run --rm -v "./evidence:/output" coursework:1.0.0 python3 
+batch_runner.py data/mixed.csv /output/container-mixed-results.csv
+
 ## Coursework declarations
 The following supplied files/directories have been used:
  - data/

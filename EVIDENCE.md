@@ -113,9 +113,22 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
+- Native normal/mixed runs: 
+  - Native normal run: python3 batch_runner.py data/normal.csv 
+    evidence/native-results.csv; output saved in evidence/native-results.csv
+  - Native mixed run: python3 batch_runner.py data/mixed.csv 
+    evidence/native-mixed-results.csv; output saved in 
+    evidence/native-mixed-results.csv
+
+- Container build/run commands and image tag: Described in README.md, outputs for
+normal and mixed runs contained in evidence/container-results.csv and 
+evidence/container-mixed-results.csv respectively.
+
+- Input/output transfer: As specified in the README, file can be input into the 
+container by including them in the run command after batch_calculator.py, then 
+extracted from the container by describing the desired folder in the first part 
+of the run command, then specifying the exact file after '/output/' at the end 
+of the run command.
 
 - Mixed-run interpretation: When initially testing mixed.csv, 7 errors occcurred, 
 more than the expected 4 errors, due to the way that operations had been named, 
@@ -123,7 +136,8 @@ since my test_batch_calculator.py used abbreviated terms, whilst the mixed file
 did not. By allowing both short and full operation names to be used, the tests 
 were able to pass as intended, with 4 failures and successes.
 
-- Python version and Docker environment: [what you used]
+- Python version and Docker environment: Python 3.12.3 and Podman Engine 4.9.3,
+on Ubuntu 24.04.3 LTS
 
 ## 5. Container checks in CI during development
 
