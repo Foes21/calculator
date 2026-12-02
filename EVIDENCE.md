@@ -84,6 +84,7 @@ the appropriate error message, if the inputs were not valid. This allowed the
 assertions in test_batch_calculator to be marked as successful, thus allowing 
 all tests to pass.
 
+
 ## 3. Repeatable checks and local hook
 
 - Common check script: check.sh, stored in the main calculator repository, 
