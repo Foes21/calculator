@@ -141,10 +141,28 @@ on Ubuntu 24.04.3 LTS
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: 
+  Hash for CI commit: 0e1215e727ca8bd44853ab772ed46f0b26ff8a7b
+  CI URL: https://github.com/Foes21/calculator/actions/runs/46976370659
+  The results of the CI run are saved in evidence/post-smoke-workflow.png
+
+- Test gate, image build and smoke-test outcomes: Initially, the tests are executed,
+via check.sh in the CI production pipeline, continuing on to build an image if 
+the automated tests pass. The created image is tagged with coursework:smoke, and
+if the image builds successfully, the smoke check will then be executed, 
+allowing the process to complete if the results match the desired outcome.
+
+- Smoke fixture and expected-output check: The input for the smoke check is stored
+at data/smoke.csv, and covers each operation, as well as negative and decimal 
+numbers. The output from the container is stored at data/smoke-results.csv, and 
+will be compared to the contents of data/smoke-expected.csv once the calculations
+are complete.
+
+- Failure handling: When the test results do not match what is expected during the
+smoke check a non-zero value is returned during the comparison between the
+actual and expected results. This is considered a failure, meaning that the check
+has failed, and the CI process will not complete successfully, preventing the push
+/pull request.
 
 ## 6. Reproduction notes
 
