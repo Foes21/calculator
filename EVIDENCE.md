@@ -23,9 +23,8 @@ interactive mode, existing tests and workflow examples will all be continued
 from the progress made in the labs through weeks 1-5, and will be expanded upon
 through both my own additions and additional lab work.
 
-- Feature branch and PR: 
-  - Before coursework: Most recent PR - Broken multiplication; 
-https://github.com/Foes20/calculator/pulls?q=is%3Apr - shown in initial-pulls.png
+- Feature branch and PR: Most recent Pr - Broken multiplication; 
+https://github.com/Foes20/calculator/pulls?q=is%3Apr - shown in InitialPulls.png
   - Mid coursework: Most recent PR - Coursework: Steps 1-4;
 https://github.com/Foes21/calculator/pull/4 - shown in coursework-pull.png
 
@@ -88,35 +87,83 @@ all tests to pass.
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: check.sh, stored in the main calculator repository, 
+executed by either ./check.sh from the repository or bash check.sh
+
+- Prerequisites and hook installation: Described in README.md
+
+- Blocked commit attempt: Upon attempting to commit a change to batch_calculator, 
+which replaced the 'add' string with 'addition', as two tests failed during the 
+pre-commit checks, the commit was not saved. A full log of the errors is detailed 
+in evidence/pre-commit-hook-before.txt, alongside the current state of the working
+tree. Base commit: cd8f431812d7514ac1ab9aa21d1cac046ae9fe97
+
+- Permitted commit after the fix: After resolving the error by changing the 
+'addition' string back to 'add', all tests were able to pass, thus allowing the 
+commit to be made (details shown in evidence/pre-commit-hook-after.txt).
+Hash afterward: 38025dc0a56e533822a6d8d0e6c97dc37c20d31e
+
+- Hook limitations and independent CI checks: As the hook must be manually 
+enabled when creating a new checkout, there is the possibility for a faulty commit
+to be made, with no pre-commit hook active, leading to errors being pushed to the
+branch. By using CI checks separately, which cannot be bypassed when pushing, it 
+ensures that the tests will be ran, and only stable code will be accepted.
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
+- Native normal/mixed runs: 
+  - Native normal run: python3 batch_runner.py data/normal.csv 
+    evidence/native-results.csv; output saved in evidence/native-results.csv
+  - Native mixed run: python3 batch_runner.py data/mixed.csv 
+    evidence/native-mixed-results.csv; output saved in 
+    evidence/native-mixed-results.csv
 
-- Mixed-run interpretation: When initially testing mixed.csv, 7 errors occcurred,
-more than the expected 4 errors, due to the way that operations had been named,
-since my test_batch_calculator.py used abbreviated terms, whilst the mixed file
-did not. By allowing both short and full operation names to be used, the tests
+- Container build/run commands and image tag: Described in README.md, outputs for
+normal and mixed runs contained in evidence/container-results.csv and 
+evidence/container-mixed-results.csv respectively.
+
+- Input/output transfer: As specified in the README, file can be input into the 
+container by including them in the run command after batch_calculator.py, then 
+extracted from the container by describing the desired folder in the first part 
+of the run command, then specifying the exact file after '/output/' at the end 
+of the run command.
+
+- Mixed-run interpretation: When initially testing mixed.csv, 7 errors occcurred, 
+more than the expected 4 errors, due to the way that operations had been named, 
+since my test_batch_calculator.py used abbreviated terms, whilst the mixed file 
+did not. By allowing both short and full operation names to be used, the tests 
 were able to pass as intended, with 4 failures and successes.
 
-- Python version and Docker environment: [what you used]
+- Python version and Docker environment: Python 3.12.3 and Podman Engine 4.9.3,
+on Ubuntu 24.04.3 LTS
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: 
+  Hash for CI commit: 0e1215e727ca8bd44853ab772ed46f0b26ff8a7b
+  CI URL: https://github.com/Foes21/calculator/actions/runs/46976370659
+  The results of the CI run are saved in evidence/post-smoke-workflow.png
+
+- Test gate, image build and smoke-test outcomes: Initially, the tests are executed,
+via check.sh in the CI production pipeline, continuing on to build an image if 
+the automated tests pass. The created image is tagged with coursework:smoke, and
+if the image builds successfully, the smoke check will then be executed, 
+allowing the process to complete if the results match the desired outcome.
+
+- Smoke fixture and expected-output check: The input for the smoke check is stored
+at data/smoke.csv, and covers each operation, as well as negative and decimal 
+numbers. The output from the container is stored at data/smoke-results.csv, and 
+will be compared to the contents of data/smoke-expected.csv once the calculations
+are complete.
+
+- Failure handling: When the test results do not match what is expected during the
+smoke check a non-zero value is returned during the comparison between the
+actual and expected results. This is considered a failure, meaning that the check
+has failed, and the CI process will not complete successfully, preventing the push
+/pull request.
 
 ## 6. Reproduction notes
 

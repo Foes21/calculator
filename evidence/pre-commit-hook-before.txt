@@ -1,0 +1,90 @@
+--Running Pre-Commit Check--
+=== Calculator Quality Gate===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/howart34/h-drive/calculator
+collecting ... collected 19 items
+
+test_batch_calculator.py::test_process_calculation[add-8.3-4.21] FAILED  [  5%]
+test_batch_calculator.py::test_process_calculation[sub-15-2] PASSED      [ 10%]
+test_batch_calculator.py::test_process_calculation[mul-3-5] PASSED       [ 15%]
+test_batch_calculator.py::test_process_calculation[div-16-4] PASSED      [ 21%]
+test_batch_calculator.py::test_process_calculation[ada-3-7] PASSED       [ 26%]
+test_batch_calculator.py::test_process_calculation[sub-e-6] PASSED       [ 31%]
+test_batch_calculator.py::test_process_calculation[m  ul- 8-3  ] PASSED  [ 36%]
+test_batch_calculator.py::test_process_calculation[div-3-0] PASSED       [ 42%]
+test_batch_calculator.py::test_process_calculation[add--2--4] FAILED     [ 47%]
+test_calculator.py::test_add PASSED                                      [ 52%]
+test_calculator.py::test_subtract PASSED                                 [ 57%]
+test_calculator.py::test_multiply PASSED                                 [ 63%]
+test_calculator.py::test_divide PASSED                                   [ 68%]
+test_calculator.py::test_circleArea PASSED                               [ 73%]
+test_calculator.py::test_multiply_zero PASSED                            [ 78%]
+test_calculator.py::test_add_many[2-3-5] PASSED                          [ 84%]
+test_calculator.py::test_add_many[-2--3--5] PASSED                       [ 89%]
+test_calculator.py::test_add_many[0-0-0] PASSED                          [ 94%]
+test_calculator.py::test_divide_by_zero PASSED                           [100%]
+
+=================================== FAILURES ===================================
+____________________ test_process_calculation[add-8.3-4.21] ____________________
+
+op = 'add', a = '8.3', b = '4.21'
+
+    @pytest.mark.parametrize("op, a, b", [ ("add", "8.3", "4.21"), ("sub", "15", "2"), ("mul", "3", "5"), ("div", "16", "4"), ("ada", "3", "7"), ("sub", "e", "6"), ("m  ul", " 8", "3  "), ("div", "3", "0"), ("add", "-2", "-4"),])
+    
+    def test_process_calculation(op, a, b):
+    	if op == "add":
+                    if a == "8.3":
+>                           assert process_calculation(op, a, b) == ("OK", 12.51, "")
+E                           AssertionError: assert ('ERROR', '',...WN_OPERATION') == ('OK', 12.51, '')
+E                             
+E                             At index 0 diff: 'ERROR' != 'OK'
+E                             
+E                             Full diff:
+E                               (
+E                             -     'OK',
+E                             ?       ^...
+E                             
+E                             ...Full output truncated (6 lines hidden), use '-vv' to show
+
+test_batch_calculator.py:9: AssertionError
+_____________________ test_process_calculation[add--2--4] ______________________
+
+op = 'add', a = '-2', b = '-4'
+
+    @pytest.mark.parametrize("op, a, b", [ ("add", "8.3", "4.21"), ("sub", "15", "2"), ("mul", "3", "5"), ("div", "16", "4"), ("ada", "3", "7"), ("sub", "e", "6"), ("m  ul", " 8", "3  "), ("div", "3", "0"), ("add", "-2", "-4"),])
+    
+    def test_process_calculation(op, a, b):
+    	if op == "add":
+                    if a == "8.3":
+                            assert process_calculation(op, a, b) == ("OK", 12.51, "")
+                    else:
+>                           assert process_calculation(op, a, b) == ("OK", -6, "")
+E                           AssertionError: assert ('ERROR', '',...WN_OPERATION') == ('OK', -6, '')
+E                             
+E                             At index 0 diff: 'ERROR' != 'OK'
+E                             
+E                             Full diff:
+E                               (
+E                             -     'OK',
+E                             ?       ^...
+E                             
+E                             ...Full output truncated (6 lines hidden), use '-vv' to show
+
+test_batch_calculator.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_process_calculation[add-8.3-4.21] - Ass...
+FAILED test_batch_calculator.py::test_process_calculation[add--2--4] - Assert...
+========================= 2 failed, 17 passed in 0.11s =========================
+
+Working tree state: 
+
+On branch coursework
+Your branch is ahead of 'origin/coursework' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   batch_calculator.py
+
