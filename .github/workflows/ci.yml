@@ -24,3 +24,9 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Run the tests
         run: bash check.sh
+      - name: Build Podman image
+        run: podman build -t coursework:smoke .
+      - name: Run smoke check
+        run: podman run --rm -v "./data:/output" coursework:smoke python3 batch_runner.py data/smoke.csv /output/smoke-results.csv
+      - name: Validate smoke results
+        run: cmp -s data/smoke-results.csv data/smoke-expected.csv
