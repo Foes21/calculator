@@ -160,16 +160,25 @@ will be compared to the contents of data/smoke-expected.csv once the calculation
 are complete.
 
 - Failure handling: When the test results do not match what is expected during the
-smoke check a non-zero value is returned during the comparison between the
-actual and expected results. This is considered a failure, meaning that the check
-has failed, and the CI process will not complete successfully, preventing the push
-/pull request.
+smoke check, or the output file cannot be found, 1 is returned to the main CI 
+workflow from where smoke.sh is called. This is considered a failure, meaning 
+that the check has failed, and the CI process will not complete successfully, 
+preventing the push/pull request.
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: 22acdc117b4371c68103be1f526eb7af108b851d
+
+- Documented setup and commands tried: This is covered in README.md.
+
+- Outcome and any limitations: The final program matches my original intentions,
+as the final iteration of the calculator is able to handle both individual and 
+batch inputs, depending upon the input location. It returns values to the correct
+files, either the successful numeric outcome, or an error message based upon what
+caused the failure. The only potential limitation during testing could be that 
+there may have been more possible test cases that I could have implemented, such
+as negatives and decimal values for each of the operations, instead of only testing
+them in one case each.
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
