@@ -1,4 +1,4 @@
-if [! -f data/smoke-results.csv]; then
+if [ ! -f data/smoke-results.csv ]; then
 	exit 1
 fi
 
