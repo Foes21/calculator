@@ -1,4 +1,4 @@
-##Design Choice:
+## Design Choice:
 When writing test_batch_calculator.py, I decided to parameterise the test cases, 
 as opposed to doing individual tests or an external file. This simplified the 
 testing process, as it reduced the amount of required transfers between files, 
@@ -7,7 +7,7 @@ calculator directory easier to manage, it did lead to a single test covering
 every case, which could make discerning the purpose of each test more difficult, 
 due to less identifiers.
 
-##Tests:
+## Tests:
 Expanding on the original test cases in test_calculator.py, 
 test_batch_calculator.py included 9 new tests, including every operation, 
 performing successful negative and decimal operations. This also covered each 
@@ -17,7 +17,7 @@ comparing their outputs to data/normal.expected.csv and data/mixed.expected.csv
 respectively. Once both these comparisons returned 0, I could confirm that all 
 data was being processed by the calculator correctly.
 
-##Failure Diagnosis:
+## Failure Diagnosis:
 I encountered errors when I first began attempting to process the content of 
 data/mixed.csv, as I was receiving 7 errors, instead of the anticipated, as shown 
 in evidence/mixed-before.txt. By comparing the formatting of the input data to my 
@@ -38,7 +38,7 @@ again during the CI workflow, via the same command, and providing it returns the
 same value, the workflow will continue, ensuring that the output is consistent 
 between local and CI executions.
 
-##Containers:
+## Containers:
 To create a container, Podman is used, which builds the image from Dockerfile, 
 to allow batches of inputs to be processed in a virtual environment. By using 
 this during CI, it allows inputs to be tested in a container created every time 
@@ -47,7 +47,7 @@ to build the image are correct, the container should always output correct value
 limiting the workflow from completing if the output file of data/smoke.csv is 
 either missing or does not match data/smoke-results.csv .
 
-##Future Improvement:
+## Future Improvement:
 One feature I would add to calculator.py would be a new operation, such as the 
 ability to compute powers. This would necessitate many more test cases, to ensure 
 that negative powers would function correctly, and new, appropriate errors are 
